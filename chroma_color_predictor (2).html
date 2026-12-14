@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHROMA — Color Predictor</title>
+<style>
+:root{--bg:#080b13;--panel:#111a2a;--line:#26354b;--muted:#91a0b7;--white:#eff5ff;--cyan:#62e6ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;color:var(--white);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 50% -15%,#24345d 0,#0a0e18 55%,#070a11 100%)}
+.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#62e6ff,#9a7cff);display:grid;place-items:center;color:#07101c;font-size:24px;font-weight:900;box-shadow:0 0 28px #62e6ff35}h1{font-size:19px;letter-spacing:2px;margin:0}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}.live{font-size:10px;letter-spacing:1px;border:1px solid #29415a;border-radius:99px;padding:8px 11px;color:#9fc5d9;background:#101b2a}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;padding:14px;border:1px solid #2b3d59;border-radius:22px;background:linear-gradient(135deg,#17243bed,#101827f2);box-shadow:0 20px 60px #0005}.pick-card{position:relative;overflow:hidden;min-height:190px;padding:22px;border-radius:16px;background:linear-gradient(125deg,#202e49,#121c30 72%);border:1px solid #ffffff12}.pick-card:after{content:"PICK";position:absolute;right:-8px;bottom:-27px;font-size:100px;font-weight:950;letter-spacing:-8px;color:#ffffff08;pointer-events:none}.kicker{font-size:10px;letter-spacing:2px;font-weight:850;color:#9aabc5}.prediction{display:flex;align-items:center;gap:17px;margin:22px 0 16px;position:relative;z-index:1}.orb{width:88px;height:88px;flex:none;border-radius:50%;background:radial-gradient(circle,#263b58,#111a2a);display:grid;place-items:center;box-shadow:0 0 0 8px #ffffff08,inset 0 0 0 1px #ffffff22}.orb:after{content:"";width:51px;height:51px;border-radius:50%;background:var(--orb,#62e6ff);box-shadow:0 0 34px var(--orb,#62e6ff)}.predname{font-size:34px;font-weight:900;letter-spacing:-1.5px}.confidence{font-size:12px;color:#aab8ce;margin-top:5px}.confidence strong{color:#fff}.meter{height:5px;max-width:320px;margin-top:15px;border-radius:20px;background:#29364b;overflow:hidden;position:relative;z-index:1}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#62e6ff,#a78bfa);transition:width .25s}.side{border-left:1px solid #2b3d59;padding-left:22px;display:flex;flex-direction:column;justify-content:center}.side h3{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin:0 0 12px}.rank{display:flex;align-items:center;gap:9px;margin:8px 0;font-size:11px}.dot{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}.rankname{width:63px}.bar{height:6px;background:#29364b;border-radius:20px;flex:1;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:20px}.pct{width:34px;text-align:right;color:#b9c7d9;font-variant-numeric:tabular-nums}
+.section{margin-top:17px;padding:19px;border:1px solid var(--line);border-radius:18px;background:#101827ed}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.head h2{font-size:12px;letter-spacing:1.5px;margin:0}.hint{font-size:10px;color:var(--muted)}.colors{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.colorbtn{cursor:pointer;color:var(--white);background:#192438;border:1px solid #ffffff18;border-radius:13px;padding:12px 5px;font-size:11px;font-weight:750;transition:.15s}.colorbtn:hover{transform:translateY(-3px);border-color:var(--c);background:#223149}.swatch{display:block;width:28px;height:28px;border-radius:50%;margin:0 auto 8px;background:var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c),transparent 55%)}
+.actions{display:flex;justify-content:space-between;gap:9px;margin-top:14px}.btn{cursor:pointer;border:1px solid #35445a;background:#172338;color:#cbd8e9;border-radius:9px;padding:9px 12px;font-size:10px;font-weight:800;letter-spacing:.6px}.btn:hover{border-color:var(--cyan);color:white}.btn.primary{border:0;background:linear-gradient(100deg,#159db9,#7160c7);color:white}.btn.danger{color:#ff9eaa}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:11px;border:1px solid #29374c;background:#172338;border-radius:11px}.stat b{display:block;font-size:21px}.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}.history{display:flex;flex-wrap:wrap;gap:7px;min-height:30px}.chip{width:22px;height:22px;border-radius:7px;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c),transparent 65%)}.empty{font-size:11px;color:var(--muted)}.note{font-size:10px;color:#8493aa;line-height:1.5;margin:13px 2px 0}
+@media(max-width:650px){body{padding:18px 12px}.hero{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid #2b3d59;padding:16px 0 0}.colors{grid-template-columns:repeat(3,1fr)}.bottom{grid-template-columns:1fr}.predname{font-size:27px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✳</div><div><h1>CHROMA</h1><div class="sub">PATTERN INTELLIGENCE</div></div></div><div class="live">● LEARNING MODE</div></header>
+<section class="hero">
+<div class="pick-card"><div class="kicker">✦ CHROMA’S TOP PREDICTION</div><div class="prediction"><div class="orb" id="orb"></div><div><div class="predname" id="prediction">Waiting…</div><div class="confidence" id="confidence">Log results to reveal the leading prediction</div></div></div><div class="meter"><i id="meter"></i></div></div>
+<div class="side"><h3>COLOR PROBABILITIES</h3><div id="ranks"></div></div>
+</section>
+<section class="section"><div class="head"><h2>LOG THE RESULT</h2><span class="hint">Tap the color that just appeared</span></div><div class="colors" id="colors"></div><div class="actions"><button class="btn" id="undo">↶ UNDO LAST</button><button class="btn danger" id="clear">RESET DATA</button></div></section>
+<div class="bottom">
+<section class="section"><div class="head"><h2>SESSION STATS</h2><span class="hint">Your history</span></div><div class="stats"><div class="stat"><b id="total">0</b><span>RESULTS</span></div><div class="stat"><b id="streak">—</b><span>LAST STREAK</span></div><div class="stat"><b id="accuracy">—</b><span>HIT RATE*</span></div></div></section>
+<section class="section"><div class="head"><h2>RECENT RESULTS</h2><span class="hint">Newest first</span></div><div class="history" id="history"><span class="empty">No results logged yet</span></div></section>
+</div>
+<p class="note">*Hit rate tracks whether the previous forecast matched your next logged result. Forecasts are estimates based on your history, not guarantees. If outcomes are random or independent, past colors cannot reliably predict the next one.</p>
+</main>
+<script>
+const colors=[{n:'Blue',c:'#398bff'},{n:'Orange',c:'#ff9638'},{n:'Red',c:'#ff4e62'},{n:'Purple',c:'#a678ff'},{n:'Yellow',c:'#ffd84a'},{n:'Green',c:'#36d69a'}];
+let history=[], pending=null,hits=0,tries=0;
+const $=id=>document.getElementById(id);
+function build(){ $('colors').innerHTML=colors.map((x,i)=>`<button class="colorbtn" style="--c:${x.c}" data-i="${i}"><span class="swatch"></span>${x.n}</button>`).join('');$('colors').querySelectorAll('button').forEach(b=>b.onclick=()=>add(+b.dataset.i));}
+function forecast(){
+ const n=colors.length, counts=Array(n).fill(1.25), trans=Array.from({length:n},()=>Array(n).fill(1));
+ history.forEach((v,i)=>{counts[v]+=1; if(i>0)trans[history[i-1]][v]+=2.2;});
+ let p=counts.map(x=>x);const last=history.at(-1);
+ if(last!==undefined) p=p.map((x,j)=>x*.32+trans[last][j]*.68);
+ const sum=p.reduce((a,b)=>a+b,0);p=p.map(x=>x/sum);
+ const best=p.indexOf(Math.max(...p));
+ return {p,best,confidence:p[best]};
+}
+function render(){
+ const {p,best,confidence}=forecast(), enough=history.length>0;
+ $('prediction').textContent=enough?colors[best].n:'Waiting…';
+ $('confidence').textContent=enough?`${history.length} results analyzed`:'Add results to start learning';
+ $('orb').style.setProperty('--orb',enough?colors[best].c:'#62e6ff');$('meter').style.width=enough?`${confidence*100}%`:'0%';
+ $('ranks').innerHTML=p.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v).map(({v,i})=>`<div class="rank"><span class="dot" style="--c:${colors[i].c}"></span><span class="rankname">${colors[i].n}</span><span class="bar"><i style="--c:${colors[i].c};width:${v*100}%"></i></span><span class="pct">${Math.round(v*100)}%</span></div>`).join('');
+ $('total').textContent=history.length;
+ let streak='—';if(history.length){let count=1;for(let i=history.length-1;i>0&&history[i]===history[i-1];i--)count++;streak=count+'×';}
+ $('streak').textContent=streak;$('accuracy').textContent=tries?Math.round(hits/tries*100)+'%':'—';
+ $('history').innerHTML=history.length?history.slice(-30).reverse().map(v=>`<span class="chip" title="${colors[v].n}" style="--c:${colors[v].c}"></span>`).join(''):'<span class="empty">No results logged yet</span>';
+}
+function add(i){if(pending!==null){tries++;if(pending===i)hits++;}history.push(i);pending=forecast().best;render();}
+$('undo').onclick=()=>{if(history.length){history.pop();hits=0;tries=0;for(let i=1;i<history.length;i++){const saved=history;history=saved.slice(0,i);const pred=forecast().best;history=saved;tries++;if(pred===history[i])hits++;}pending=history.length?forecast().best:null;render();}};
+$('clear').onclick=()=>{if(history.length&&!confirm('Clear all logged results?'))return;history=[];pending=null;hits=0;tries=0;render();};
+build();render();
+</script></body></html>
